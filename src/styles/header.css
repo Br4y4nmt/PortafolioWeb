@@ -1,0 +1,199 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 24px 40px;   /* padding normal, sin cosas raras */
+}
+.header-inner {
+  width: 100%;          /* ocupa todo el ancho */
+  margin: 0;            /* ya no centrado */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* LOGO */
+.header-logo {
+  height: 70px;                /* ajusta según tu imagen */
+  object-fit: contain;
+}
+
+/* DERECHA */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  color: #d0d7dd;
+}
+
+/* “Digital Marketing” / “Frontend Developer” */
+.header-label {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  color: #7ab5b5;
+}
+
+/* PASTILLA AVAILABLE FOR WORK */
+.header-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 255, 201, 0.35);
+  background: radial-gradient(
+    circle at top left,
+    rgba(0, 255, 170, 0.15),
+    rgba(0, 0, 0, 0.85)
+  );
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2bff88;
+  box-shadow: 0 0 8px rgba(43, 255, 136, 0.9);
+}
+
+.status-text {
+  font-size: 12px;
+  color: #ecf5f5;
+}
+
+/* SELECTOR IDIOMA */
+.header-lang {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #d0d7dd;
+  padding: 8px 16px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.header-lang:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.lang-arrow {
+  font-size: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .header-inner {
+    max-width: 100%;
+  }
+
+  .header-right {
+    gap: 12px;
+  }
+
+  .header-label {
+    display: none; /* ocultamos texto pequeño en móvil */
+  }
+
+  .header-status-pill {
+    padding: 6px 14px;
+  }
+}
+.header-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 255, 200, 0.25);
+  background: radial-gradient(circle at 0 0, rgba(0, 255, 140, 0.25), rgba(0, 20, 20, 0.95));
+  box-shadow: 0 0 20px rgba(0, 255, 140, 0.25);
+  overflow: hidden;           /* 👈 importante para que el texto recorte */
+  max-width: 260px;           /* puedes ajustar el tamaño del pill */
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ff88;
+  flex-shrink: 0;
+}
+
+/* contenedor que recorta el texto */
+.status-carousel {
+  overflow: hidden;
+  margin-left: 10px;
+}
+.status-carousel {
+  overflow: hidden;
+  margin-left: 10px;
+  width: 170px; /* ajusta si necesitas más texto visible */
+}
+
+.status-carousel-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-scroll 2.8s linear infinite;
+}
+
+.status-carousel-track span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e9fff7;
+  padding-right: 40px;  /* espacio entre una copia y la siguiente */
+}
+/* Wrapper del lenguaje */
+.lang-wrapper {
+  position: relative;
+}
+
+/* Menú */
+.lang-menu {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  background: rgba(0, 20, 20, 0.95);
+  border: 1px solid rgba(0, 255, 200, 0.25);
+  border-radius: 10px;
+  padding: 8px 0;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 20px rgba(0, 255, 150, 0.15);
+  z-index: 20;
+}
+
+/* Items del menú */
+.lang-menu button {
+  width: 140px;
+  background: transparent;
+  color: #e0fdf7;
+  border: none;
+  text-align: left;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.lang-menu button:hover {
+  background: rgba(0, 255, 140, 0.15);
+}
+
+
+/* animación infinita sin pausas */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

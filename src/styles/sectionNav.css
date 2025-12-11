@@ -1,0 +1,114 @@
+.section-nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: -145px;
+  position: sticky;
+  top: 24px;          
+  z-index: 50;        
+}
+
+.section-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 9px 8px;
+
+  /* Tu color original, pero con transparencia para permitir el blur */
+  background: rgba(2, 10, 7, 0.70);
+
+  /* Efecto vidrio */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  /* Tu borde verde */
+  border: 1px solid rgba(0, 255, 170, 0.25);
+
+  overflow: hidden;
+}
+
+
+.section-nav-item.active {
+  color: #00ffcc;
+}
+.section-nav-item:focus,
+.section-nav-item:focus-visible {
+  outline: none !important;
+}
+.section-nav-item {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 16px 40px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+}
+
+.section-nav-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: translateY(-50%);
+}
+
+.section-nav-item:hover {
+  color: #9DE0D1;
+}
+
+.section-nav-arrow {
+  margin-left: 6px;
+  font-size: 11px;
+}
+.section-nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 55%; 
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 240, 255, 0) 0%,
+    rgba(0, 240, 255, 1) 50%,
+    rgba(0, 240, 255, 0) 100%
+  );
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.6));
+  border-radius: 10px;
+  opacity: 1;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+
+.section-nav-item::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 240, 255, 0) 0%,
+    rgba(0, 240, 255, 1) 50%,
+    rgba(0, 240, 255, 0) 100%
+  );
+
+  opacity: 0;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
