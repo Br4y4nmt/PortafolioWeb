@@ -3,21 +3,24 @@
   padding: 120px 40px 140px;
   color: #f5f7f8;
   font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+  background:
+    radial-gradient(
+      circle at 55% 0%,
+      rgba(0, 255, 190, 0.25) 0%,
+      rgba(0, 255, 190, 0.10) 15%,
+      rgba(0, 0, 0, 0) 30%
+    ),
+    #000;
 }
 
 .about-inner {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-
-  /* ⬇️ 3 columnas: izquierda | línea | derecha */
   grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr);
-
-  column-gap: 48px;      /* espacio horizontal */
+  column-gap: 48px;  
   align-items: flex-start;
 }
-
-
 
 .about-label {
   font-size: 12px;
@@ -55,8 +58,6 @@
   margin-bottom: 32px;
 }
 
-/* MÉTRICAS */
-
 .about-metrics {
   display: flex;
   gap: 40px;
@@ -66,11 +67,9 @@
   justify-content: space-between; /* 🔹 se reparten en el ancho disponible */
 }
 
-
 .about-metric {
   min-width: 120px;
 }
-
 .about-metric-number {
   display: block;
   font-size: 24px;
@@ -109,10 +108,32 @@
 }
 
 .about-btn-primary {
-  background: linear-gradient(120deg, #00f0b5, #02d47c);
-  color: #001612;
-  box-shadow: 0 16px 40px rgba(0, 255, 170, 0.25);
+ display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;  
+  font-size: 12px;
+  font-weight: 500;
+  color: #CFFFF1 !important;
+  background: linear-gradient(
+    98deg,
+    #004338,
+    #033549
+  );
+
+  border: 1px solid rgba(0, 255, 200, 0.15);
+  transition: 0.25s ease;
+  backdrop-filter: blur(6px);
 }
+.about-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
 
 .about-btn-primary:hover {
   transform: translateY(-1px);
@@ -133,8 +154,6 @@
 .about-btn-arrow {
   font-size: 14px;
 }
-
-/* DERECHA – STACK CARD */
 
 .about-right {
   display: flex;

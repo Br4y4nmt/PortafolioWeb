@@ -1,0 +1,118 @@
+/* ===============================
+   CONTENEDOR PRINCIPAL
+================================ */
+.tech-marquee {
+  position: relative;
+  width: 100%;
+  margin-top: 36px;
+  padding: 16px 0;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: flex-start; /* 👈 importante */
+  background: rgba(2, 10, 7, 0.6);
+  border-top: 1px solid rgba(0, 255, 170, 0.14);
+  border-bottom: 1px solid rgba(0, 255, 170, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+/* ===============================
+   TRACK QUE SE DESPLAZA
+================================ */
+.tech-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  width: max-content;
+  padding: 4px 0;
+
+  will-change: transform;
+  animation: marqueeMove 10s linear infinite;
+}
+
+/* pausa al hover */
+.tech-marquee:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ===============================
+   ITEM
+================================ */
+.tech-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 16px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(0, 80, 65, 0.55),
+    rgba(0, 45, 40, 0.45)
+  );
+
+  border: 1px solid rgba(0, 255, 200, 0.18);
+  color: #eafff8;
+
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tech-marquee-item svg {
+  width: 18px;
+  height: 18px;
+  color: #00ffcc;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 190, 0.25));
+}
+
+/* ===============================
+   FADES LATERALES
+================================ */
+.tech-marquee-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tech-marquee-fade.left {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.tech-marquee-fade.right {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.9), transparent);
+}
+
+/* ===============================
+   ANIMACIÓN
+================================ */
+@keyframes marqueeMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%); /* 👈 funciona porque renderizamos 2 copias */
+  }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .tech-marquee-track {
+    gap: 20px;
+    animation-duration: 12s; /* un poco más lento en mobile */
+  }
+
+  .tech-marquee-item {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+}

@@ -1,30 +1,35 @@
 import React from "react";
 import "../../styles/about.css";
+import ArrowDownIcon from "../../assets/icons/ArrowDownIcon";
+
+import TechMarquee from "../ui/TechMarquee";
+import { TECH_STACK } from "../../data/techStack";
 
 const About = () => {
   return (
-    <section className="about">
+    <section className="about" id="sobre-mi">
       <div className="about-inner">
         <div className="about-left">
           <p className="about-label">SOFTWARE DEVELOPER</p>
 
-          <h2 className="about-title">
-            Bryan Junior Medina Tixe
-          </h2>
+          <h2 className="about-title">Bryan Junior Medina Tixe</h2>
 
           <p className="about-intro">
-            <strong>Hola, soy Bryan.</strong> Ingeniero en Sistemas e Informática y Desarrollador Full Stack. 
-            Veo el código no como un fin, sino como una herramienta para crear soluciones claras, eficientes y orientadas al usuario.
-             Mi enfoque combina la lógica del backend con la experiencia fluida y moderna del frontend.
+            <strong>Hola, soy Bryan.</strong> Ingeniero en Sistemas e Informática y
+            Desarrollador Full Stack. Veo el código no como un fin, sino como una
+            herramienta para crear soluciones claras, eficientes y orientadas al
+            usuario. Mi enfoque combina la lógica del backend con la experiencia
+            fluida y moderna del frontend.
           </p>
 
           <p className="about-body">
-           Tengo experiencia en desarrollo de software,
-            implementación de tecnologías TI, inteligencia artificial y gestión de proyectos. 
-            He trabajado en aplicaciones web, sistemas internos y proyectos a medida.
-             Mi objetivo es construir productos con menos fricción y más impacto, priorizando rendimiento, 
-             escalabilidad y una excelente experiencia de usuario.
+            Tengo experiencia en desarrollo de software, implementación de tecnologías
+            TI, inteligencia artificial y gestión de proyectos. He trabajado en
+            aplicaciones web, sistemas internos y proyectos a medida. Mi objetivo es
+            construir productos con menos fricción y más impacto, priorizando
+            rendimiento, escalabilidad y una excelente experiencia de usuario.
           </p>
+
           <div className="about-metrics">
             <div className="about-metric">
               <span className="about-metric-number">01+</span>
@@ -43,8 +48,12 @@ const About = () => {
           </div>
 
           <div className="about-actions">
-            <a href="#" className="about-btn about-btn-primary">
-              Descargar CV <span className="about-btn-arrow">↗</span>
+            <a
+              href="/CV.pdf"
+              download="Bryan_Junior_Medina_CV.pdf"
+              className="about-btn about-btn-primary"
+            >
+              Descargar CV <ArrowDownIcon size={16} />
             </a>
 
             <a href="#proyecto" className="about-btn about-btn-secondary">
@@ -52,8 +61,9 @@ const About = () => {
             </a>
           </div>
         </div>
-        
-        <div className="about-divider"></div>
+
+        <div className="about-divider" />
+
         <aside className="about-right">
           <div className="stack-card">
             <div className="stack-card-header">
@@ -64,42 +74,45 @@ const About = () => {
             <div className="stack-group">
               <p className="stack-group-label">FRONTEND & UI</p>
               <div className="stack-tags">
-                <span className="stack-tag">React</span>
-                <span className="stack-tag">Next.js</span>
-                <span className="stack-tag">Tailwind CSS</span>
-                <span className="stack-tag">TypeScript</span>
-                <span className="stack-tag">Vite</span>
+                {(TECH_STACK.frontend ?? []).map((t) => (
+                  <span className="stack-tag" key={t}>
+                    {t}
+                  </span>
+                ))}
               </div>
             </div>
 
             <div className="stack-group">
               <p className="stack-group-label">BACKEND & DATA</p>
               <div className="stack-tags">
-                <span className="stack-tag">Node.js</span>
-                <span className="stack-tag">Express</span>
-                <span className="stack-tag">PostgreSQL</span>
-                <span className="stack-tag">MySQL</span>
-                <span className="stack-tag">MongoDB</span>
+                {(TECH_STACK.backend ?? []).map((t) => (
+                  <span className="stack-tag" key={t}>
+                    {t}
+                  </span>
+                ))}
               </div>
             </div>
 
             <div className="stack-group">
               <p className="stack-group-label">INFRAESTRUCTURA & TOOLS</p>
               <div className="stack-tags">
-                <span className="stack-tag">AWS</span>
-                <span className="stack-tag">Docker</span>
-                <span className="stack-tag">CI/CD</span>
-                <span className="stack-tag">Git</span>
+                {(TECH_STACK.tools ?? []).map((t) => (
+                  <span className="stack-tag" key={t}>
+                    {t}
+                  </span>
+                ))}
               </div>
             </div>
 
-            <div className="stack-footer">
-              Stack actualizado 2025
-            </div>
+            <div className="stack-footer">Stack actualizado 2026</div>
           </div>
         </aside>
-
       </div>
+
+      <TechMarquee
+  items={TECH_STACK.marquee ?? []}
+  speed={28}
+/>
     </section>
   );
 };

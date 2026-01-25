@@ -1,0 +1,99 @@
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.project-action-live {
+  justify-content: flex-start;  /* ✅ no reparte espacio */
+}
+
+
+
+.project-action-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0px ;
+  padding: 8px 12px;            /* un poco más compacto */
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #cffff1;
+  text-decoration: none;
+
+  background: linear-gradient(98deg, #004338, #033549);
+  border: 1px solid rgba(0, 255, 200, 0.2);
+  transition: all 0.3s ease;
+
+  width: fit-content;           /* ✅ se ajusta al contenido */
+}
+.project-action-live,
+.project-action-live:hover,
+.project-action-live:visited,
+.project-action-live:active {
+  color: #cffff1;
+}
+.project-action-github,
+.project-action-github:hover,
+.project-action-github:visited,
+.project-action-github:active {
+  color: #cffff1;
+}
+
+.project-action-text {
+  display: inline-block;   /* importante */
+  max-width: 0;            /* oculto */
+  overflow: hidden;
+  white-space: nowrap;
+
+  opacity: 0;
+  margin-right: 0;
+
+  transition: max-width 0.28s ease, opacity 0.2s ease, margin-right 0.28s ease;
+}
+
+/* Cuando el mouse está sobre CUALQUIER parte de la card */
+.project-card:hover .project-action-text {
+  max-width: 80px;
+  margin-right: 6px;
+  opacity: 1;
+}
+
+.project-card:hover .project-action-live {
+  box-shadow: 0 0 25px rgba(0, 255, 190, 0.4);
+}
+
+
+/* BOTÓN GITHUB */
+.project-action-github {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.project-action-github svg {
+  width: 16px;                /* ⬆️ antes 14px */
+  height: 16px;
+}
+
+.project-action-github:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ICONOS */
+/* ICONO: evita espacio extra */
+.project-action-icon {
+  width: 16px;        /* más compacto */
+  height: 16px;
+  display: block;     /* ✅ elimina espacio inline */
+  flex: 0 0 auto;     /* ✅ no se estira */
+  margin: 0;          /* ✅ sin márgenes */
+  padding: 0;         /* ✅ sin padding */
+  line-height: 0;     /* ✅ evita “hueco” */
+}
+

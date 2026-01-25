@@ -1,0 +1,228 @@
+.experience {
+  width: 100%;
+  padding: 110px 40px 120px;
+  color: #f5f7f8;
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+   background:
+    radial-gradient(
+      circle at 100% 50%,
+      rgba(0, 255, 190, 0.25) 0%,
+      rgba(0, 255, 190, 0.10) 15%,
+      rgba(0, 0, 0, 0) 25%
+    ),
+    #000;
+}
+
+.experience-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.experience-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.experience-label {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #6ee4d6;
+  margin: 0 0 10px;
+}
+
+.experience-title {
+  font-size: 44px;
+  margin: 0;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.experience-subtitle {
+  margin: 14px 0 0;
+  max-width: 520px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #a7bac4;
+}
+
+.experience-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;  
+  font-size: 12px;
+  font-weight: 500;
+  color: #CFFFF1 !important;
+  background: linear-gradient(
+    98deg,
+    #004338,
+    #033549
+  );
+
+  border: 1px solid rgba(0, 255, 200, 0.15);
+  transition: 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+.experience-download:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 50px rgba(0, 255, 170, 0.35);
+}
+
+.experience-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.experience-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 17px;              /* ✅ centro exacto de la columna timeline (34px / 2) */
+  width: 2px;
+  background: rgba(255, 255, 255, 0.10);
+  z-index: 1;
+}
+/* Item */
+.experience-item {
+  display: grid;
+  grid-template-columns: 34px 1fr; /* 34px = columna timeline */
+  column-gap: 18px;
+  align-items: start;
+  position: relative;
+  padding: 0; /* quita padding vertical si lo tenías */
+}
+
+
+.experience-dot {
+  /* Quitamos absolute */
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+
+  /* Centrado dentro de la columna timeline */
+  justify-self: center;
+  margin-top: 16px; /* ajusta el “alto” del dot respecto al card */
+
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.20);
+  box-shadow: 0 0 0 6px rgba(0, 255, 190, 0.06);
+
+  z-index: 2; /* encima de la línea */
+}
+
+/* Dot activo */
+.experience-dot.is-active {
+  border-color: rgba(0, 255, 190, 0.70);
+  box-shadow:
+    0 0 0 6px rgba(0, 255, 190, 0.10),
+    0 0 22px rgba(0, 255, 190, 0.25);
+}
+/* Card */
+.experience-card {
+  margin: 0;
+}
+
+.experience-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.experience-role {
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.experience-company {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #8fa3ac;
+}
+
+.experience-period {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  white-space: nowrap;
+}
+
+.experience-summary {
+  margin: 12px 0 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #a7bac4;
+}
+
+.experience-bullets {
+  margin: 0;
+  padding-left: 18px;
+  color: #9fb0ba;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.experience-bullets li {
+  margin: 6px 0;
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.experience-tag {
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .experience {
+    padding: 80px 20px 100px;
+  }
+
+  .experience-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .experience-title {
+    font-size: 34px;
+  }
+
+  .experience-item {
+    grid-template-columns: 28px 1fr;
+    column-gap: 14px;
+  }
+
+  .experience-line {
+    left: 14px;
+  }
+}
+
+
+

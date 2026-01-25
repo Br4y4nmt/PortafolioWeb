@@ -22,8 +22,8 @@ const Hero = () => {
           <p className="hero-tag">SOFTWARE DEVELOPER</p>
 
           <h1 className="hero-title">
-            Ingeniero en sistemas <br />
-            E informatica
+            Bryan Junior <br />
+            Medina Tixe
           </h1>
 
           <p className="hero-description">
