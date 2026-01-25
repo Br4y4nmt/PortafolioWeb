@@ -314,3 +314,20 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 650px) {
+  .projects-subtitle {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: initial;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+/* 🎯 Laptops comunes (1366px – 1440px) */
+@media (max-width: 1400px) {
+  .projects-filters {
+    margin-left: 0;
+    transform: translateX(-80px); /* ajusta: -60px / -80px / -100px */
+  }
+}

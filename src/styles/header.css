@@ -189,9 +189,7 @@
   display: none; 
 }
 
-/* ===================== */
-/* MOBILE (<= 768px) */
-/* ===================== */
+
 @media (max-width: 768px) {
   .header {
     padding: 14px 16px;
@@ -249,7 +247,7 @@
   top: 0;
   left: 0;
   width: min(320px, 85vw);
-  height: 40vh;           
+  height: 45vh;           
   overflow-y: auto;        
  background:
     radial-gradient(

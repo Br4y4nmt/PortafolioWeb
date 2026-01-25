@@ -35,7 +35,7 @@ const Loader = ({ progress = 0 }) => {
         </div>
 
         <p className="loader-text">
-          Frontend Developer — Loading {progress}%
+        Software Developer — Loading {progress}%
         </p>
       </div>
     </div>
