@@ -1,34 +1,34 @@
+
 .header {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 10;
-  padding: 24px 40px;   /* padding normal, sin cosas raras */
+  padding: 24px 40px;
 }
+
 .header-inner {
-  width: 100%;          /* ocupa todo el ancho */
-  margin: 0;            /* ya no centrado */
+  width: 100%;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-/* LOGO */
+
 .header-logo {
-  height: 70px;                /* ajusta según tu imagen */
+  height: 70px;
   object-fit: contain;
 }
 
-/* DERECHA */
 .header-right {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
   font-size: 14px;
   color: #d0d7dd;
 }
 
-/* “Digital Marketing” / “Frontend Developer” */
 .header-label {
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -36,35 +36,66 @@
   color: #7ab5b5;
 }
 
-/* PASTILLA AVAILABLE FOR WORK */
 .header-status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
+  gap: 20px;
+  padding: 10px 32px; /* más espacio horizontal para ampliar la pastilla */
   border-radius: 999px;
-  border: 1px solid rgba(143, 255, 201, 0.35);
+  border: 1px solid rgba(0, 255, 200, 0.25);
   background: radial-gradient(
-    circle at top left,
-    rgba(0, 255, 170, 0.15),
-    rgba(0, 0, 0, 0.85)
+    circle at 0 0,
+    rgba(0, 255, 140, 0.25),
+    rgba(0, 20, 20, 0.95)
   );
+  box-shadow: 0 0 20px rgba(0, 255, 140, 0.25);
+  overflow: visible;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: #2bff88;
-  box-shadow: 0 0 8px rgba(43, 255, 136, 0.9);
+.status-carousel {
+  overflow: visible;
+  width: auto;
+  margin-left: 6px;
 }
 
-.status-text {
-  font-size: 12px;
-  color: #ecf5f5;
+.header-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;          
+  white-space: nowrap;
 }
 
-/* SELECTOR IDIOMA */
+.header-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #e9fff7;
+  text-decoration: none;
+  opacity: 0.85;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.header-social-btn:hover {
+  color: #00ffb3;
+  opacity: 1;
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 6px rgba(0, 255, 180, 0.65));
+}
+
+.status-carousel-track {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.lang-wrapper {
+  position: relative;
+}
+
 .header-lang {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -86,77 +117,6 @@
   font-size: 10px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .header {
-    padding: 16px 20px;
-  }
-
-  .header-inner {
-    max-width: 100%;
-  }
-
-  .header-right {
-    gap: 12px;
-  }
-
-  .header-label {
-    display: none; /* ocultamos texto pequeño en móvil */
-  }
-
-  .header-status-pill {
-    padding: 6px 14px;
-  }
-}
-.header-status-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 255, 200, 0.25);
-  background: radial-gradient(circle at 0 0, rgba(0, 255, 140, 0.25), rgba(0, 20, 20, 0.95));
-  box-shadow: 0 0 20px rgba(0, 255, 140, 0.25);
-  overflow: hidden;           /* 👈 importante para que el texto recorte */
-  max-width: 260px;           /* puedes ajustar el tamaño del pill */
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #00ff88;
-  flex-shrink: 0;
-}
-
-/* contenedor que recorta el texto */
-.status-carousel {
-  overflow: hidden;
-  margin-left: 10px;
-}
-.status-carousel {
-  overflow: hidden;
-  margin-left: 10px;
-  width: 170px; /* ajusta si necesitas más texto visible */
-}
-
-.status-carousel-track {
-  display: inline-flex;
-  white-space: nowrap;
-  animation: marquee-scroll 2.8s linear infinite;
-}
-
-.status-carousel-track span {
-  font-size: 13px;
-  font-weight: 500;
-  color: #e9fff7;
-  padding-right: 40px;  /* espacio entre una copia y la siguiente */
-}
-/* Wrapper del lenguaje */
-.lang-wrapper {
-  position: relative;
-}
-
-/* Menú */
 .lang-menu {
   position: absolute;
   top: 42px;
@@ -170,7 +130,6 @@
   z-index: 20;
 }
 
-/* Items del menú */
 .lang-menu button {
   width: 140px;
   background: transparent;
@@ -188,12 +147,223 @@
 }
 
 
-/* animación infinita sin pausas */
-@keyframes marquee-scroll {
-  0% {
+.header-burger {
+  display: none; 
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;      
+  flex-direction: column;     
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+}
+
+
+.header-burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #e9fff7;
+  border-radius: 999px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.header-burger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.header-burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.header-burger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-overlay,
+.mobile-drawer {
+  display: none; 
+}
+
+/* ===================== */
+/* MOBILE (<= 768px) */
+/* ===================== */
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 16px;
+  }
+
+  .header-label {
+    display: none;
+  }
+
+  .header-status-pill {
+    display: none;
+  }
+
+  .header-burger {
+    display: inline-flex;
+  }
+
+  .header-logo {
+    height: 44px;
+  }
+
+  .header-lang {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .lang-menu {
+    top: 40px;
+  }
+
+  .header-right {
+    gap: 10px;
+  }
+
+  .mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 999;
+  }
+
+  .mobile-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-drawer {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(320px, 85vw);
+  height: 40vh;           
+  overflow-y: auto;        
+ background:
+    radial-gradient(
+      circle at top left,
+      rgba(0, 255, 140, 0.18),
+      rgba(0, 20, 20, 0.98) 60%
+    );
+  color: #e9fff7 !important;
+  transform: translateX(-110%);
+  transition: transform 0.25s ease;
+  z-index: 1000;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.35);
+  padding: 12px 12px 14px; 
+}
+
+
+  .mobile-drawer.open {
     transform: translateX(0);
   }
-  100% {
-    transform: translateX(-50%);
+
+  .mobile-drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
   }
-}
+
+  .mobile-drawer-logo {
+    height: 42px; 
+    object-fit: contain;
+  }
+
+  .mobile-drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.04);
+    color: #0b0f0e;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+
+  @media (max-width: 480px) {
+    .mobile-drawer-close {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      width: auto !important;
+      height: auto !important;
+      min-width: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 20px !important;
+      line-height: 1 !important;
+      color: inherit !important;
+    }
+
+    .mobile-drawer-top {
+      padding: 8px 12px !important;
+    }
+
+    .mobile-drawer-brand {
+      margin-right: 8px;
+    }
+  }
+  }
+
+  .mobile-drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .mobile-nav-item {
+    text-align: left;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 8px;
+    border-radius: 10px;
+    color: #e9fff7 !important;
+  }
+
+  .mobile-nav-item.active {
+    background: rgba(0, 255, 180, 0.12);
+  }
+
+  .mobile-drawer-socials {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0, 255, 180, 0.25);
+  }
+
+  .mobile-drawer-socials a {
+    text-decoration: none;
+    color: #e9fff7;
+    font-weight: 600;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+
+  .mobile-drawer-socials a:hover {
+    color: #00b894;
+    opacity: 1;
+  }
+

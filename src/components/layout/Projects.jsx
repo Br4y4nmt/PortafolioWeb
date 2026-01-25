@@ -94,7 +94,7 @@ export default function Projects() {
               Proyectos <span className="projects-title-accent">Destacados</span>
             </h2>
             <p className="projects-subtitle">
-              Transformo ideas en soluciones digitales modernas. Una selección de
+              Transformos ideas en soluciones digitales modernas. Una selección de
               proyectos donde combino arquitectura, rendimiento y experiencia de usuario.
             </p>
           </div>

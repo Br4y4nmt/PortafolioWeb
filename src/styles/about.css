@@ -62,9 +62,8 @@
   display: flex;
   gap: 40px;
   margin-bottom: 32px;
-  /* flex-wrap: wrap;  <-- quítalo o coméntalo */
-  flex-wrap: nowrap;              /* 🔹 siempre en una sola línea */
-  justify-content: space-between; /* 🔹 se reparten en el ancho disponible */
+  flex-wrap: nowrap;              
+  justify-content: space-between; 
 }
 
 .about-metric {
@@ -233,7 +232,7 @@
 .about-divider {
   width: 1px;
   height: 100%;
-  align-self: stretch;   /* se estira para ocupar la altura del grid */
+  align-self: stretch;   
   background: linear-gradient(
     to bottom,
     transparent,
@@ -241,11 +240,9 @@
     transparent
   );
   box-shadow: 0 0 18px rgba(0, 255, 170, 0.25);
-  margin: 0;             /* quitamos el 0 32px para que el gap controle el espacio */
+  margin: 0;            
 }
 
-
-/* RESPONSIVE */
 @media (max-width: 900px) {
   .about-divider {
     display: none;
@@ -277,9 +274,16 @@
   }
 
   .about-metrics {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 24px;
+    flex-direction: row;
+    flex-wrap: nowrap;              
+    justify-content: space-between; 
+    gap: 16px;
+  }
+
+  .about-metric {
+    min-width: auto;
+    text-align: center;
+    flex: 1;                        
   }
 
   .about-btn {

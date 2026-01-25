@@ -22,9 +22,8 @@
 
   overflow: hidden;
 
-  transform: translateX(50px); /* 👈 ajusta aquí */
+  transform: translateX(50px); 
 }
-
 
 .section-nav-item.active {
   color: #00ffcc;
@@ -109,4 +108,9 @@
 
   opacity: 0;
   transition: width 0.3s ease, opacity 0.3s ease;
+}
+@media (max-width: 768px) {
+  .section-nav {
+    display: none !important;
+  }
 }
